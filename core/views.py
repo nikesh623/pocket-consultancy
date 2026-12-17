@@ -32,7 +32,34 @@ from .models import CounselorNote
 
 
 def home(request):
-    return render(request, "core/home.html")
+    countries = Country.objects.filter(is_active=True).order_by("name")[:3]
+    universities = (
+        University.objects.filter(
+            is_active=True,
+            country__is_active=True,
+        )
+        .select_related("country")
+        .order_by("name")[:3]
+    )
+    courses = (
+        Course.objects.filter(
+            is_active=True,
+            university__is_active=True,
+            university__country__is_active=True,
+        )
+        .select_related("university", "university__country")
+        .order_by("name")[:3]
+    )
+
+    return render(
+        request,
+        "core/home.html",
+        {
+            "countries": countries,
+            "universities": universities,
+            "courses": courses,
+        },
+    )
 
 
 @login_required

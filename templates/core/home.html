@@ -72,6 +72,57 @@
     </div>
 </section>
 
+<section class="public-catalog" aria-labelledby="public-catalog-title">
+    <div class="catalog-intro">
+        <div>
+            <p class="eyebrow">OPEN CATALOG <span>/</span> NO ACCOUNT NEEDED</p>
+            <h2 id="public-catalog-title">Explore your study options</h2>
+            <p class="page-description">Browse destinations, institutions, and courses. You can view catalog details without signing in.</p>
+        </div>
+    </div>
+
+    <div class="catalog-preview-grid">
+        <article class="glass-card catalog-preview-card">
+            <h3>{% include 'partials/icon.html' with name='globe' %}Countries</h3>
+            {% for country in countries %}
+                <a class="catalog-preview-link" href="{% url 'core:country_detail' country.pk %}">
+                    <span>{{ country.name }}</span>
+                    <small>{{ country.official_language|default:'Study destination' }}</small>
+                </a>
+            {% empty %}
+                <p class="empty-note">Country information is being added.</p>
+            {% endfor %}
+            <a class="catalog-browse-link" href="{% url 'core:country_list' %}">Browse all countries <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="glass-card catalog-preview-card">
+            <h3>{% include 'partials/icon.html' with name='university' %}Universities</h3>
+            {% for university in universities %}
+                <a class="catalog-preview-link" href="{% url 'core:university_detail' university.pk %}">
+                    <span>{{ university.name }}</span>
+                    <small>{{ university.city|default:university.country.name }}</small>
+                </a>
+            {% empty %}
+                <p class="empty-note">University information is being added.</p>
+            {% endfor %}
+            <a class="catalog-browse-link" href="{% url 'core:university_list' %}">Browse all universities <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="glass-card catalog-preview-card">
+            <h3>{% include 'partials/icon.html' with name='book' %}Courses</h3>
+            {% for course in courses %}
+                <a class="catalog-preview-link" href="{% url 'core:course_detail' course.pk %}">
+                    <span>{{ course.name }}</span>
+                    <small>{{ course.university.name }} · {{ course.get_study_level_display }}</small>
+                </a>
+            {% empty %}
+                <p class="empty-note">Course information is being added.</p>
+            {% endfor %}
+            <a class="catalog-browse-link" href="{% url 'core:course_list' %}">Browse all courses <span aria-hidden="true">→</span></a>
+        </article>
+    </div>
+</section>
+
 <div class="alert alert-warning">
     <strong>Academic prototype:</strong>
     This project uses sample/reference data for educational

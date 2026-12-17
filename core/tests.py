@@ -60,6 +60,57 @@ class DashboardAccessTests(TestCase):
         self.assertEqual(response.status_code, 200)
 
 
+class PublicCatalogAccessTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.country = Country.objects.create(
+            name="Public Test Country",
+            currency="USD",
+            official_language="English",
+        )
+        cls.university = University.objects.create(
+            country=cls.country,
+            name="Public Test University",
+            city="Test City",
+        )
+        cls.course = Course.objects.create(
+            university=cls.university,
+            name="Public Test Course",
+            study_level=Course.StudyLevel.BACHELORS,
+            duration_years=3,
+            annual_tuition_fee=12000,
+        )
+
+    def test_anonymous_visitors_can_browse_catalog_lists(self):
+        for route_name in (
+            "core:country_list",
+            "core:university_list",
+            "core:course_list",
+        ):
+            with self.subTest(route=route_name):
+                response = self.client.get(reverse(route_name))
+                self.assertEqual(response.status_code, 200)
+
+    def test_anonymous_visitors_can_open_catalog_details(self):
+        detail_routes = (
+            ("core:country_detail", self.country.pk),
+            ("core:university_detail", self.university.pk),
+            ("core:course_detail", self.course.pk),
+        )
+        for route_name, object_id in detail_routes:
+            with self.subTest(route=route_name):
+                response = self.client.get(
+                    reverse(route_name, args=[object_id])
+                )
+                self.assertEqual(response.status_code, 200)
+
+    def test_homepage_shows_public_catalog_previews(self):
+        response = self.client.get(reverse("core:home"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.country.name)
+        self.assertContains(response, self.university.name)
+        self.assertContains(response, self.course.name)
+
 class StudentProfileTests(TestCase):
     def setUp(self):
         self.student = User.objects.create_user(
