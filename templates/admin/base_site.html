@@ -1,0 +1,10 @@
+{% extends 'admin/base_site.html' %}
+{% load static i18n %}
+{% block branding %}
+<div id="site-name"><a class="pc-admin-brand" href="{% url 'admin:index' %}">
+    <span class="pc-admin-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zm0 0v17M8 6h8M8 10h8"/></svg></span>
+    <span>Pocket <b>Consultancy</b><small>{% translate 'Administration' %}</small></span>
+</a></div>
+{% if user.is_anonymous %}{% include 'admin/color_theme_toggle.html' %}{% endif %}
+{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin-glass.css' %}">{% endblock %}

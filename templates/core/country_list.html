@@ -3,8 +3,7 @@
 
 {% block content %}
 <div class="container">
-    <h1>Study Destinations</h1>
-    <p>Explore countries for your future education.</p>
+    {% include 'partials/page_header.html' with heading='Study Destinations' description='Explore countries for your future education.' section='EXPLORE' icon='globe' %}
 
     <form method="get">
         <input type="search" name="q"

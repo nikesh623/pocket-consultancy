@@ -3,11 +3,7 @@
 {% block title %}{{ dashboard_title }} | Pocket Consultancy{% endblock %}
 
 {% block content %}
-<div class="mb-4">
-    <p class="text-secondary small mb-1">POCKET CONSULTANCY / WORKSPACE</p>
-    <h1 class="fw-bold">{{ dashboard_title }}</h1>
-    <p class="text-secondary">{{ dashboard_description }}</p>
-</div>
+{% include 'partials/page_header.html' with heading=dashboard_title description=dashboard_description section='WORKSPACE' icon='dashboard' %}
 
 <!-- Dashboard Statistics Grid -->
 <section class="dashboard-stats mb-4">
